@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+/*
+  Palette: Thai Pongal harvest colours blended with Creative Software's brand
+  (violet #6941C6, magenta-red #E7004C, Poppins).
+*/
+@theme {
+  --color-turmeric: #f6b40e;
+  --color-turmeric-soft: #ffe08a;
+  --color-saffron: #ff7a1a;
+  --color-kumkum: #e7004c;
+  --color-maroon: #6b0f1a;
+  --color-sugarcane: #2f8f3a;
+  --color-leaf: #1f6b2a;
+  --color-rice: #fff6e0;
+  --color-clay: #b4532a;
+  --color-cs-violet: #6941c6;
+  --color-cs-deep: #24104f;
+  --color-cs-night: #140a2e;
+
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-display: var(--font-arima), var(--font-poppins), serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-sway: sway 4s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-glow: glow 3s ease-in-out infinite;
+  --animate-pop: pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+  @keyframes glow {
+    0%, 100% { filter: drop-shadow(0 0 18px rgb(246 180 14 / 0.55)); }
+    50% { filter: drop-shadow(0 0 38px rgb(255 122 26 / 0.85)); }
+  }
+  @keyframes pop {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-cs-night);
+  color: var(--color-rice);
+  font-family: var(--font-sans);
+}
+
+/* Night-to-dawn festive backdrop with a kolam dot grid */
+.festive-bg {
+  background:
+    radial-gradient(1200px 600px at 50% 110%, rgb(255 122 26 / 0.45), transparent 60%),
+    radial-gradient(900px 500px at 10% -10%, rgb(105 65 198 / 0.55), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgb(231 0 76 / 0.35), transparent 60%),
+    linear-gradient(180deg, var(--color-cs-night) 0%, var(--color-cs-deep) 55%, var(--color-maroon) 100%);
+  background-attachment: fixed;
+}
+
+.kolam-dots {
+  background-image: radial-gradient(rgb(255 246 224 / 0.16) 1.5px, transparent 1.6px);
+  background-size: 28px 28px;
+}
+
+.text-gradient-sun {
+  background: linear-gradient(90deg, var(--color-turmeric-soft), var(--color-turmeric), var(--color-saffron), var(--color-kumkum));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility card {
+  @apply rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl shadow-black/30 backdrop-blur-md;
+}
+@utility card-rice {
+  @apply rounded-3xl bg-rice p-6 text-cs-deep shadow-2xl shadow-black/30;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-semibold transition
+    active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-sun {
+  @apply btn bg-gradient-to-r from-turmeric to-saffron text-cs-deep shadow-lg shadow-saffron/30 hover:brightness-110;
+}
+@utility btn-violet {
+  @apply btn bg-cs-violet text-white shadow-lg shadow-cs-violet/40 hover:brightness-110;
+}
+@utility btn-kumkum {
+  @apply btn bg-kumkum text-white hover:brightness-110;
+}
+@utility btn-ghost {
+  @apply btn border border-white/20 bg-white/5 text-rice hover:bg-white/10;
+}
+@utility input {
+  @apply w-full rounded-xl border border-white/15 bg-black/25 px-4 py-2.5 text-rice placeholder:text-rice/40
+    outline-none focus:border-turmeric focus:ring-2 focus:ring-turmeric/30;
+}
+@utility label {
+  @apply mb-1 block text-sm font-medium text-rice/80;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold;
+}
+
+svg .animate-sway,
+svg .animate-spin-slow,
+svg .origin-center,
+svg .origin-bottom,
+svg .origin-top {
+  transform-box: fill-box;
+}
+
+/* Falling marigold petals / confetti */
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(var(--drift, 40px), 110vh, 0) rotate(720deg); opacity: 0.9; }
+}
+.petal {
+  position: absolute;
+  top: 0;
+  animation: petal-fall linear forwards;
+  will-change: transform;
+}
+
+/* Milk boiling over the pot */
+@keyframes bubble {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-46px) scale(1.15); opacity: 0; }
+}
+/* ---- Hearth: flickering flame tongues, glowing coals, firelight and smoke ---- */
+@keyframes flicker-0 {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  20% { transform: scale(0.96, 1.1) skewX(3deg); }
+  45% { transform: scale(1.04, 0.92) skewX(-2deg); }
+  70% { transform: scale(0.98, 1.06) skewX(2deg); }
+}
+@keyframes flicker-1 {
+  0%, 100% { transform: scale(1, 0.95) skewX(-1deg); }
+  30% { transform: scale(1.03, 1.12) skewX(-4deg); }
+  60% { transform: scale(0.95, 0.9) skewX(2deg); }
+  80% { transform: scale(1.02, 1.04) skewX(-1deg); }
+}
+@keyframes flicker-2 {
+  0%, 100% { transform: scale(0.98, 1.02) skewX(1deg); }
+  25% { transform: scale(1.02, 0.9) skewX(-2deg); }
+  55% { transform: scale(0.97, 1.14) skewX(4deg); }
+  85% { transform: scale(1.01, 0.97) skewX(0deg); }
+}
+@keyframes fire-glow {
+  0%, 100% { opacity: 0.85; }
+  30% { opacity: 1; }
+  55% { opacity: 0.7; }
+  80% { opacity: 0.95; }
+}
+@keyframes coal-pulse {
+  0%, 100% { filter: brightness(0.85); }
+  50% { filter: brightness(1.35); }
+}
+@keyframes smoke-rise {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: translate(14px, -120px) scale(2.2); opacity: 0; }
+}
+
+/* Simmer ripples spreading on the milk */
+@keyframes ripple {
+  0% { transform: scale(0.3); opacity: 0.9; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+/* Foam puffs swelling and settling like boiling milk */
+@keyframes foam-breathe {
+  0%, 100% { transform: scale(0.94) translateY(0); }
+  50% { transform: scale(1.07) translateY(-2px); }
+}
+/* Bubbles forming and popping on the foam */
+@keyframes foam-pop {
+  0% { transform: scale(0); opacity: 0; }
+  35% { transform: scale(1); opacity: 1; }
+  75% { transform: scale(1.25); opacity: 0.9; }
+  80%, 100% { transform: scale(1.6); opacity: 0; }
+}
+/* The moment it boils over: the foam surges up, then settles */
+.foam-surge {
+  animation: foam-surge 1.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes foam-surge {
+  0% { transform: scale(0.85, 0.7); }
+  45% { transform: scale(1.08, 1.22); }
+  70% { transform: scale(0.98, 0.95); }
+  100% { transform: scale(1, 1); }
+}
+/* Milk trickling down: slow to start, then gravity takes over */
+@keyframes drip-flow {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+/* Drops stretching, letting go and falling toward the fire */
+@keyframes drop-fall {
+  0% { transform: translateY(0) scale(0.4, 0.4); opacity: 0; }
+  25% { transform: translateY(2px) scale(1, 1.25); opacity: 1; }
+  40% { transform: translateY(6px) scale(0.9, 1.35); opacity: 1; }
+  95% { transform: translateY(var(--fall, 80px)) scale(0.85, 1.2); opacity: 0.85; }
+  100% { transform: translateY(var(--fall, 80px)) scale(0.2); opacity: 0; }
+}
+@keyframes steam {
+  0% { transform: translateY(0) scaleX(1); opacity: 0; }
+  30% { opacity: 0.7; }
+  100% { transform: translateY(-70px) scaleX(1.6); opacity: 0; }
+}
+@keyframes flame {
+  0%, 100% { transform: scaleY(1) skewX(0deg); }
+  25% { transform: scaleY(1.15) skewX(4deg); }
+  50% { transform: scaleY(0.9) skewX(-3deg); }
+  75% { transform: scaleY(1.08) skewX(2deg); }
+}
+@keyframes tick-flip {
+  0% { transform: rotateX(70deg); opacity: 0.2; }
+  100% { transform: rotateX(0); opacity: 1; }
+}
+.tick-flip {
+  animation: tick-flip 0.35s ease-out;
+}
+
+/* ---- Welcome page scene ---- */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes ember-rise {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(var(--drift, 30px), -70vh, 0) scale(0.2); opacity: 0; }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+.kolam-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: kolam-draw 2.4s ease-in-out forwards;
+}
+@keyframes kolam-draw {
+  to { stroke-dashoffset: 0; }
+}
+.kolam-dot {
+  opacity: 0;
+  animation: pop 0.4s ease-out forwards;
+}
+.final-count {
+  animation: final-count 1s ease-out both;
+  filter: drop-shadow(0 0 40px rgb(255 122 26 / 0.7));
+}
+@keyframes final-count {
+  0% { transform: scale(1.6); opacity: 0; }
+  25% { transform: scale(1); opacity: 1; }
+  85% { transform: scale(0.92); opacity: 1; }
+  100% { transform: scale(0.7); opacity: 0; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes stir {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+  75% { transform: rotate(-2deg); }
+  100% { transform: rotate(0); }
+}
+.stir { animation: stir 0.6s ease-in-out; }
+
+/* ---- Winners ceremony stage ---- */
+.curtain {
+  /* pleated red velvet with a gold edge */
+  background:
+    linear-gradient(to left, #f6b40e 0, #b7791f 0.6cqw, transparent 0.6cqw),
+    repeating-linear-gradient(90deg, #5c0a1e 0, #9b1b35 2.2cqw, #c42a4a 3.4cqw, #9b1b35 4.6cqw, #5c0a1e 6.8cqw),
+    #7a1028;
+  box-shadow: inset -2cqw 0 3cqw rgb(0 0 0 / 0.45);
+  transition: transform 1.8s cubic-bezier(0.7, 0, 0.25, 1);
+}
+.valance {
+  background:
+    radial-gradient(circle at 50% 0, #9b1b35 60%, transparent 61%) 0 100% / 6cqw 3cqh repeat-x,
+    linear-gradient(#5c0a1e, #8c1630);
+  border-bottom: 0.5cqh solid #f6b40e;
+  box-shadow: 0 1.5cqh 2cqh rgb(0 0 0 / 0.5);
+}
+.valance::after {
+  /* gold fringe */
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 1.6cqh;
+  background: repeating-linear-gradient(90deg, #f6b40e 0 0.25cqw, transparent 0.25cqw 0.7cqw);
+  opacity: 0.85;
+}
+@keyframes spot-sweep {
+  0% { transform: translateX(-50%) rotate(-38deg); }
+  50% { transform: translateX(-50%) rotate(38deg); }
+  100% { transform: translateX(-50%) rotate(-38deg); }
+}
+.spot-sweep { animation: spot-sweep 1.4s ease-in-out infinite; }
+@keyframes spot-on {
+  0% { opacity: 0; transform: scaleX(0.4); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+.spot-on { animation: spot-on 0.5s ease-out both; transition: opacity 0.6s; }
+@keyframes rays-spin { to { transform: rotate(360deg); } }
+.rays-spin { animation: rays-spin 18s linear infinite; }
+@keyframes crown-bob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-0.8cqh) rotate(4deg); }
+}
+.crown-bob { animation: crown-bob 2.4s ease-in-out infinite; }
+@keyframes winner-pop {
+  0% { opacity: 0; transform: translateY(6cqh) scale(0.4); }
+  60% { opacity: 1; transform: translateY(-1cqh) scale(1.12); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.winner-pop { animation: winner-pop 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes podium-shine { from { left: -40%; } to { left: 120%; } }
+.podium-shine { animation: podium-shine 2.8s ease-in-out infinite; }
+@keyframes firework {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; }
+}
+.firework-spark { animation: firework 1.3s cubic-bezier(0.1, 0.7, 0.3, 1) both; }
+@keyframes drum-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.drum-pulse { animation: drum-pulse 0.18s ease-in-out infinite; }
+@keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75%, 100% { content: "..."; } }
+.dots::after { content: ""; animation: dots 1.2s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
