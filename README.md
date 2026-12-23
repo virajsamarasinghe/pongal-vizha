@@ -137,3 +137,6 @@ How an upload works with Cloudinary:
 2. The browser uploads the file directly to Cloudinary, in 20 MB chunks.
 3. The browser sends Cloudinary's response to `/api/admin/media/register`, which checks Cloudinary's signature and saves the record in MongoDB.
 4. The app always links media as `/api/media/<id>`, which redirects to the Cloudinary CDN URL.
+
+
+V
