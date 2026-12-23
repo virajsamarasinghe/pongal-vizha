@@ -75,7 +75,7 @@ function Ring({ value, max, label, ta }: { value: number; max: number; label: st
   const pct = max ? value / max : 0;
   return (
     <div className="flex flex-col items-center">
-      <div className="relative size-[4.6rem]">
+      <div className="relative size-[clamp(3.6rem,17vw,4.6rem)]">
         <svg viewBox="0 0 72 72" className="size-full -rotate-90 drop-shadow-[0_0_10px_rgba(246,180,14,0.35)]">
           <circle cx="36" cy="36" r={r} fill="rgb(20 6 31 / 0.55)" stroke="rgb(255 255 255 / 0.1)" strokeWidth="5" />
           <circle
@@ -98,11 +98,11 @@ function Ring({ value, max, label, ta }: { value: number; max: number; label: st
             </linearGradient>
           </defs>
         </svg>
-        <span key={value} className="tick-flip absolute inset-0 grid place-items-center font-display text-[1.7rem] font-bold tabular-nums">
+        <span key={value} className="tick-flip absolute inset-0 grid place-items-center font-display text-[clamp(1.3rem,6.2vw,1.7rem)] font-bold tabular-nums">
           {String(value).padStart(2, "0")}
         </span>
       </div>
-      <Bi ta={ta} en={label} className="mt-1 block text-[11px] font-semibold uppercase tracking-widest text-turmeric-soft" />
+      <Bi ta={ta} en={label} className="mt-1 block text-[clamp(9px,2.8vw,11px)] font-semibold uppercase tracking-wider text-turmeric-soft" />
     </div>
   );
 }
@@ -227,15 +227,15 @@ export function PlayerWelcome() {
   const liveLeft = live?.closesAt ? new Date(live.closesAt).getTime() - serverNow : null;
 
   return (
-    <main className="kolam-dots relative flex min-h-dvh flex-1 flex-col overflow-x-hidden">
+    <main className="kolam-dots relative flex min-h-dvh flex-1 flex-col overflow-x-clip">
       <Sky dawn={dawn} />
-      <Thoranam className="h-[clamp(64px,22vw,120px)]" />
+      <Thoranam className="h-[clamp(48px,min(20vw,11dvh),120px)]" />
       {stirs > 0 && <Petals key={stirs} seed={200 + stirs} count={36} duration={4} />}
 
-      <div className={`relative z-10 mx-auto w-full max-w-md flex-1 px-5 pt-[clamp(70px,22vw,120px)] ${live || next ? "pb-32" : "pb-12"}`}>
+      <div className={`relative z-10 mx-auto w-full max-w-md flex-1 px-4 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[clamp(54px,min(20vw,11dvh),120px)] sm:px-5 ${live || next ? "pb-32" : "pb-12"}`}>
         {/* ===== hero ===== */}
         <section className="relative text-center">
-          <div className="relative mx-auto aspect-square w-[min(62vw,16.5rem)]">
+          <div className="relative mx-auto aspect-square w-[min(62vw,16.5rem,34dvh)]">
             {/* rays + sun rising behind the pot */}
             <div className="rays-spin absolute inset-[-12%] rounded-full opacity-30 [mask-image:radial-gradient(circle,black_25%,transparent_68%)] [background:repeating-conic-gradient(rgba(255,211,77,0.6)_0_5deg,transparent_5deg_15deg)]" />
             <Sun className="absolute left-[-16%] top-[-8%] w-[46%] animate-glow" />
@@ -267,8 +267,12 @@ export function PlayerWelcome() {
           {/* personal greeting */}
           <div className="mt-3 min-h-11">
             {name === null ? null : name && !editing ? (
-              <p className="fact-in inline-flex items-center gap-2 rounded-full bg-white/10 py-1.5 pl-4 pr-1.5 text-[15px] ring-1 ring-white/15 backdrop-blur">
-                <Bi ta={<>வணக்கம், <b className="text-turmeric">{name}</b> 🙏</>} en={<>Hello, <b className="text-turmeric">{name}</b> 🙏</>} />
+              <p className="fact-in inline-flex max-w-full items-center gap-2 rounded-full bg-white/10 py-1.5 pl-4 pr-1.5 text-[15px] ring-1 ring-white/15 backdrop-blur">
+                <Bi
+                  ta={<>வணக்கம், <b className="text-turmeric">{name}</b> 🙏</>}
+                  en={<>Hello, <b className="text-turmeric">{name}</b> 🙏</>}
+                  className="min-w-0 truncate"
+                />
                 <button
                   type="button"
                   onClick={() => {
@@ -288,9 +292,11 @@ export function PlayerWelcome() {
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   maxLength={60}
+                  autoComplete="name"
+                  enterKeyHint="done"
                   placeholder="What's your name?"
                   aria-label="Your name"
-                  className="min-w-0 flex-1 bg-transparent text-[15px] text-rice outline-none placeholder:text-rice/50"
+                  className="min-w-0 flex-1 bg-transparent text-base text-rice outline-none placeholder:text-rice/50"
                 />
                 <button disabled={!draft.trim()} className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-turmeric to-saffron text-cs-deep disabled:opacity-40" aria-label="Save name">
                   <Check className="size-4" strokeWidth={3} />
@@ -313,7 +319,7 @@ export function PlayerWelcome() {
                   <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-rice/70">
                     <Sparkles className="size-4 text-turmeric" /> Quiz opens in
                   </p>
-                  <div className="mt-4 flex justify-center gap-2.5">
+                  <div className="mt-4 flex justify-center gap-[clamp(0.35rem,2.4vw,0.65rem)]">
                     {parts.d > 0 && <Ring value={parts.d} max={Math.max(parts.d, 7)} label="days" ta="நாட்கள்" />}
                     <Ring value={parts.h} max={24} label="hours" ta="மணி" />
                     <Ring value={parts.m} max={60} label="mins" ta="நிமிடம்" />
@@ -426,29 +432,29 @@ export function PlayerWelcome() {
         <div className="fixed inset-x-0 bottom-0 z-50 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <Link
             href={`/quiz/${live._id}`}
-            className="play-bar mx-auto flex max-w-md items-center gap-3 rounded-full bg-gradient-to-r from-turmeric via-saffron to-kumkum p-1.5 pr-5 text-cs-deep shadow-[0_10px_40px_rgba(246,120,14,0.55)]"
+            className="play-bar mx-auto flex max-w-md items-center gap-2.5 rounded-full bg-gradient-to-r from-turmeric via-saffron to-kumkum p-1.5 pr-5 text-cs-deep shadow-[0_10px_40px_rgba(246,120,14,0.55)]"
           >
-            <span className="grid size-12 place-items-center rounded-full bg-cs-deep text-turmeric">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-cs-deep text-turmeric min-[360px]:size-12">
               <Play className="ml-0.5 size-5 fill-current" />
             </span>
             <span className="min-w-0 flex-1 leading-tight">
-              <span className="block text-[11px] font-bold uppercase tracking-widest opacity-70">Live now · tap to play</span>
+              <span className="block truncate text-[11px] font-bold uppercase tracking-widest opacity-70">Live now<span className="hidden min-[360px]:inline"> · tap to play</span></span>
               <span className="block truncate font-display text-lg font-bold">{live.title}</span>
             </span>
-            {liveLeft !== null && <span className="font-display text-lg font-bold tabular-nums">{formatClock(liveLeft)}</span>}
-            <ChevronRight className="size-5" />
+            {liveLeft !== null && <span className="shrink-0 font-display text-lg font-bold tabular-nums">{formatClock(liveLeft)}</span>}
+            <ChevronRight className="size-5 shrink-0" />
           </Link>
         </div>
       )}
       {!live && next?.opensAt && (
         <div className="fixed inset-x-0 bottom-0 z-50 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <div className="glass mx-auto flex max-w-md items-center gap-3 rounded-full p-1.5 pr-5">
-            <span className="grid size-11 place-items-center rounded-full bg-white/10 text-xl">⏳</span>
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10 text-xl">⏳</span>
             <span className="min-w-0 flex-1 leading-tight">
               <span className="block text-[11px] font-semibold uppercase tracking-widest text-rice/60">Next up</span>
               <span className="block truncate font-display text-base font-bold">{next.title}</span>
             </span>
-            <span className="font-display text-lg font-bold tabular-nums text-turmeric">
+            <span className="shrink-0 font-display text-lg font-bold tabular-nums text-turmeric">
               {formatClock(new Date(next.opensAt).getTime() - serverNow)}
             </span>
           </div>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Poppins, Arima } from "next/font/google";
 import "./globals.css";
 
@@ -17,6 +17,14 @@ const arima = Arima({
 export const metadata: Metadata = {
   title: "Pongal Vizha · Creative Software",
   description: "Thai Pongal celebration: countdown, quizzes and fun at Creative Software.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#140a2e",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

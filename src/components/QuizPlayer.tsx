@@ -246,14 +246,14 @@ export function QuizPlayer({ id }: { id: string }) {
         <div className="card-rice relative overflow-hidden text-center">
           <div className="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-turmeric via-saffron via-60% to-kumkum" />
           <p className="text-5xl">{waiting ? "🪔" : "⏰"}</p>
-          <h1 className="mt-2 font-display text-3xl font-bold text-maroon">{gate.title}</h1>
+          <h1 className="mt-2 break-words font-display text-[clamp(1.5rem,6.5vw,1.875rem)] font-bold leading-tight text-maroon">{gate.title}</h1>
           {waiting ? (
             <>
               <p className="mt-2 text-cs-deep/70">{gate.questionCount} questions · get ready!</p>
               {left !== null ? (
                 <>
                   <p className="mt-5 text-xs font-semibold uppercase tracking-[0.3em] text-cs-violet">Quiz starts in</p>
-                  <p className="font-display text-6xl font-extrabold tabular-nums text-cs-deep">{formatClock(left)}</p>
+                  <p className="font-display text-[clamp(2.75rem,15vw,3.75rem)] font-extrabold tabular-nums text-cs-deep">{formatClock(left)}</p>
                 </>
               ) : (
                 <p className="mt-5 font-display text-xl text-cs-violet">The host will start it soon ✨</p>
@@ -299,7 +299,7 @@ export function QuizPlayer({ id }: { id: string }) {
         <div className="card-rice relative overflow-hidden">
           <div className="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-turmeric via-saffron via-60% to-kumkum" />
           <p className="chip bg-cs-violet/10 text-cs-violet">{quiz.questions.length} questions</p>
-          <h1 className="mt-3 font-display text-4xl font-bold text-maroon">{quiz.title}</h1>
+          <h1 className="mt-3 break-words font-display text-[clamp(1.75rem,7.5vw,2.25rem)] font-bold leading-tight text-maroon">{quiz.title}</h1>
           {quiz.description && <p className="mt-2 text-cs-deep/70">{quiz.description}</p>}
           {closesAt !== null && serverNow > 0 && (
             <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-kumkum/10 px-3 py-1 text-sm font-semibold text-kumkum">
@@ -316,7 +316,7 @@ export function QuizPlayer({ id }: { id: string }) {
             </div>
           ) : (
           <form
-            className="mt-6 grid gap-4 sm:grid-cols-2"
+            className="mt-5 grid gap-4 sm:grid-cols-2"
             onSubmit={(e) => {
               e.preventDefault();
               void begin();
@@ -327,10 +327,12 @@ export function QuizPlayer({ id }: { id: string }) {
               <input
                 id="name"
                 required
+                autoComplete="name"
+                enterKeyHint="next"
                 maxLength={60}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-xl border-2 border-cs-deep/15 bg-white px-4 py-2.5 text-cs-deep outline-none focus:border-saffron"
+                className="min-h-12 w-full rounded-xl border-2 border-cs-deep/15 bg-white px-4 py-2.5 text-base text-cs-deep outline-none focus:border-saffron"
                 placeholder="e.g. Kavya"
               />
             </div>
@@ -339,13 +341,15 @@ export function QuizPlayer({ id }: { id: string }) {
               <input
                 id="team"
                 maxLength={60}
+                autoComplete="organization"
+                enterKeyHint="go"
                 value={team}
                 onChange={(e) => setTeam(e.target.value)}
-                className="w-full rounded-xl border-2 border-cs-deep/15 bg-white px-4 py-2.5 text-cs-deep outline-none focus:border-saffron"
+                className="min-h-12 w-full rounded-xl border-2 border-cs-deep/15 bg-white px-4 py-2.5 text-base text-cs-deep outline-none focus:border-saffron"
                 placeholder="e.g. Team Karumbu"
               />
             </div>
-            <button className="btn-violet sm:col-span-2 py-3 text-lg" disabled={!name.trim()}>
+            <button className="btn-violet min-h-12 py-3 text-lg sm:col-span-2" disabled={!name.trim()}>
               Let&apos;s go! 🚀
             </button>
           </form>
@@ -390,26 +394,28 @@ export function QuizPlayer({ id }: { id: string }) {
     );
 
   return (
-    <Shell>
+    <Shell compact>
       {quizLeft !== null && (
         <div
-          className={`mb-4 flex items-center gap-3 rounded-2xl px-4 py-2 ring-1 ${
+          className={`mb-2.5 flex items-center gap-2.5 rounded-2xl px-3 py-1.5 ring-1 sm:px-4 sm:py-2 ${
             quizLeft <= 30000 ? "animate-pulse bg-kumkum/20 ring-kumkum/50" : "bg-white/5 ring-white/10"
           }`}
         >
-          <span className="text-sm text-rice/70">⏳ Quiz closes in</span>
-          <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
+          <span className="whitespace-nowrap text-xs text-rice/70 sm:text-sm">
+            ⏳<span className="hidden min-[380px]:inline"> Quiz closes in</span>
+          </span>
+          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10 sm:h-2">
             <div
               className={`h-full rounded-full ${quizLeft <= 30000 ? "bg-kumkum" : "bg-gradient-to-r from-turmeric to-saffron"}`}
               style={{ width: `${quizTotal ? Math.max(0, Math.min(100, (quizLeft / quizTotal) * 100)) : 100}%` }}
             />
           </div>
-          <span className="font-display text-xl font-bold tabular-nums">{formatClock(quizLeft)}</span>
+          <span className="font-display text-lg font-bold tabular-nums sm:text-xl">{formatClock(quizLeft)}</span>
         </div>
       )}
       {/* Sugarcane-joint progress bar */}
-      <div className="mb-6 flex items-center gap-3">
-        <div className="relative h-4 flex-1 overflow-hidden rounded-full bg-white/10">
+      <div className="mb-[clamp(0.9rem,3dvh,1.5rem)] flex items-center gap-2.5">
+        <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-white/10 sm:h-4">
           <div
             className="h-full rounded-full bg-gradient-to-r from-sugarcane via-turmeric to-saffron transition-all duration-500"
             style={{ width: `${progress}%` }}
@@ -429,28 +435,33 @@ export function QuizPlayer({ id }: { id: string }) {
         <div className="card relative">
           {timePct !== null && (
             <div
-              className="absolute -top-5 right-5 grid h-14 w-14 place-items-center rounded-full text-lg font-bold shadow-lg"
+              className="absolute -top-4 right-3 grid size-12 place-items-center rounded-full text-base font-bold shadow-lg sm:-top-5 sm:right-5 sm:size-14 sm:text-lg"
               style={{
                 background: `conic-gradient(${timeLeft! <= 5 ? "#e7004c" : "#f6b40e"} ${timePct}%, rgb(255 255 255 / 0.12) 0)`,
               }}
               aria-label={`${timeLeft} seconds left`}
             >
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-cs-deep tabular-nums">{timeLeft}</span>
+              <span className="grid size-[2.35rem] place-items-center rounded-full bg-cs-deep tabular-nums sm:size-11">{timeLeft}</span>
             </div>
           )}
-          <p className="text-xs uppercase tracking-[0.25em] text-turmeric">
+          <p className="text-[11px] uppercase tracking-[0.25em] text-turmeric sm:text-xs">
             Question {idx + 1} · {question.points} pts
           </p>
-          <h2 className="mt-2 pr-14 font-display text-2xl font-bold leading-snug sm:text-3xl">{question.text}</h2>
+          <h2 className="mt-1.5 break-words pr-12 font-display text-[clamp(1.05rem,min(3.4vw+0.45rem,5.2dvh),1.875rem)] font-bold leading-snug sm:pr-14">
+            {question.text}
+          </h2>
           {question.videoId && <WatchVideo key={question.id} src={`/api/media/${question.videoId}`} watched={watched} onWatched={unlockAnswers} />}
         </div>
 
         {!watched && (
-          <p className="mt-5 flex items-center justify-center gap-2 rounded-2xl bg-white/5 px-4 py-3 text-center text-sm text-turmeric-soft ring-1 ring-turmeric/30">
+          <p className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-white/5 px-4 py-3 text-center text-sm text-turmeric-soft ring-1 ring-turmeric/30">
             🔒 Watch the video to the end to unlock the answers
           </p>
         )}
-        <div className={`mt-5 grid gap-3 sm:grid-cols-2 transition ${watched ? "" : "pointer-events-none opacity-35 blur-[1px]"}`} aria-disabled={!watched}>
+        <div
+          className={`mt-[clamp(0.75rem,2.4dvh,1.25rem)] grid gap-2.5 sm:grid-cols-2 sm:gap-3 transition ${watched ? "" : "pointer-events-none opacity-35 blur-[1px]"}`}
+          aria-disabled={!watched}
+        >
           {question.options.map((opt, i) => {
             const s = OPTION_STYLES[i % OPTION_STYLES.length];
             const active = selected === i;
@@ -459,16 +470,16 @@ export function QuizPlayer({ id }: { id: string }) {
                 key={i}
                 onClick={() => watched && setSelected(i)}
                 disabled={!watched}
-                className={`group flex items-center gap-4 rounded-2xl bg-gradient-to-br ${s.bg} ${s.text} p-4 text-left text-lg font-semibold shadow-lg transition
-                  ${active ? `scale-[1.02] ring-4 ${s.ring} ring-offset-4 ring-offset-cs-deep` : "opacity-90 hover:-translate-y-0.5 hover:opacity-100"}
+                className={`group flex min-h-[clamp(2.75rem,9dvh,3.5rem)] items-center gap-3 rounded-2xl bg-gradient-to-br ${s.bg} ${s.text} px-3 py-2.5 text-left text-[clamp(0.9rem,min(2.6vw+0.45rem,4.4dvh),1.125rem)] font-semibold leading-snug shadow-lg transition sm:gap-4 sm:p-4
+                  ${active ? `scale-[1.015] ring-4 ${s.ring} ring-offset-2 ring-offset-cs-deep sm:ring-offset-4` : "opacity-90 hover:-translate-y-0.5 hover:opacity-100"}
                   ${selected !== null && !active ? "opacity-60" : ""}`}
                 aria-pressed={active}
               >
-                <span className="grid h-11 w-11 shrink-0 rotate-45 place-items-center rounded-lg bg-white/25 font-display text-xl">
+                <span className="grid size-9 shrink-0 rotate-45 place-items-center rounded-lg bg-white/25 font-display text-lg sm:size-11 sm:text-xl">
                   <span className="-rotate-45">{s.latin}</span>
                 </span>
-                <span className="flex-1">{opt}</span>
-                {active && <span className="text-2xl">✔</span>}
+                <span className="min-w-0 flex-1 break-words">{opt}</span>
+                {active && <span className="text-xl sm:text-2xl">✔</span>}
               </button>
             );
           })}
@@ -476,9 +487,10 @@ export function QuizPlayer({ id }: { id: string }) {
 
         {error && <p className="mt-4 text-kumkum">⚠️ {error}</p>}
 
-        <div className="mt-6 flex justify-end">
+        {/* the action stays reachable under the thumb, however long the question is */}
+        <div className="sticky bottom-0 z-20 -mx-4 mt-3 bg-gradient-to-t from-cs-night via-cs-night/85 to-transparent px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-5 sm:-mx-5 sm:flex sm:justify-end sm:px-5">
           <button
-            className="btn-sun px-8 py-3 text-lg"
+            className="btn-sun min-h-13 w-full px-8 py-3 text-lg sm:w-auto"
             disabled={!watched || selected === null || phase === "submitting"}
             onClick={() => lockAnswer(selected)}
           >

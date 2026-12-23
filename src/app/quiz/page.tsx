@@ -32,7 +32,7 @@ export default function QuizList() {
 
   return (
     <Shell>
-      <h1 className="font-display text-4xl font-bold">
+      <h1 className="font-display text-[clamp(2rem,9vw,2.25rem)] font-bold">
         <span className="text-gradient-sun">Quiz Arena</span> 🎯
       </h1>
       <p className="mt-1 text-rice/70">Pick a challenge, test your Pongal wisdom and climb the leaderboard.</p>
@@ -52,11 +52,11 @@ export default function QuizList() {
         </div>
       )}
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4">
         {data?.quizzes.map((q, i) => (
           <div
             key={q._id}
-            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/10 to-white/[0.02] p-6 shadow-xl transition hover:-translate-y-1 hover:border-turmeric/50"
+            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/10 to-white/[0.02] p-[clamp(1rem,4.5vw,1.5rem)] shadow-xl transition hover:-translate-y-1 hover:border-turmeric/50"
           >
             <span
               className={`absolute -right-6 -top-6 h-24 w-24 rounded-full blur-2xl ${
@@ -64,9 +64,9 @@ export default function QuizList() {
               }`}
             />
             <p className="chip bg-white/10 text-turmeric-soft">{q.questionCount} questions</p>
-            <h2 className="mt-3 font-display text-2xl font-bold">{q.title}</h2>
+            <h2 className="mt-2.5 break-words font-display text-[clamp(1.3rem,5.6vw,1.5rem)] font-bold leading-tight">{q.title}</h2>
             {q.description && <p className="mt-1 line-clamp-3 text-sm text-rice/70">{q.description}</p>}
-            <div className="mt-5 flex flex-wrap items-center gap-2">
+            <div className="mt-4 flex flex-wrap items-center gap-2">
               <QuizCardStatus q={q} now={now} />
               {q.status !== "closed" && <Link href={`/leaderboard/${q._id}`} className="btn-ghost">🏆 Ranking</Link>}
             </div>

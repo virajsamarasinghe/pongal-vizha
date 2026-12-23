@@ -62,8 +62,30 @@ body {
     radial-gradient(900px 500px at 10% -10%, rgb(105 65 198 / 0.55), transparent 60%),
     radial-gradient(900px 500px at 100% 0%, rgb(231 0 76 / 0.35), transparent 60%),
     linear-gradient(180deg, var(--color-cs-night) 0%, var(--color-cs-deep) 55%, var(--color-maroon) 100%);
-  background-attachment: fixed;
 }
+/* Paint the festive sky on a fixed layer so it always fills the phone screen while scrolling
+   (iOS Safari ignores background-attachment: fixed and would stretch it over the whole page). */
+body.festive-bg { background: var(--color-cs-night); }
+body.festive-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 600px at 50% 110%, rgb(255 122 26 / 0.45), transparent 60%),
+    radial-gradient(900px 500px at 10% -10%, rgb(105 65 198 / 0.55), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgb(231 0 76 / 0.35), transparent 60%),
+    linear-gradient(180deg, var(--color-cs-night) 0%, var(--color-cs-deep) 55%, var(--color-maroon) 100%);
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+/* no 300 ms double-tap-zoom delay on buttons and links */
+a, button, input, label, select, textarea { touch-action: manipulation; }
+body { overscroll-behavior-y: none; }
 
 .kolam-dots {
   background-image: radial-gradient(rgb(255 246 224 / 0.16) 1.5px, transparent 1.6px);
@@ -78,10 +100,10 @@ body {
 }
 
 @utility card {
-  @apply rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl shadow-black/30 backdrop-blur-md;
+  @apply rounded-3xl border border-white/10 bg-white/[0.06] p-[clamp(1rem,4.5vw,1.5rem)] shadow-2xl shadow-black/30 backdrop-blur-md;
 }
 @utility card-rice {
-  @apply rounded-3xl bg-rice p-6 text-cs-deep shadow-2xl shadow-black/30;
+  @apply rounded-3xl bg-rice p-[clamp(1rem,4.5vw,1.5rem)] text-cs-deep shadow-2xl shadow-black/30;
 }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-semibold transition

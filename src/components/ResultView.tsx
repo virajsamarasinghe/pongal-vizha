@@ -99,12 +99,12 @@ export function ResultView({ id }: { id: string }) {
       <div className="card-rice relative overflow-hidden text-center">
         <div className="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-turmeric via-saffron to-kumkum" />
         <p className="text-sm font-semibold uppercase tracking-widest text-cs-violet">{r.quizTitle}</p>
-        <div className="mx-auto -mt-6 w-40">
+        <div className="mx-auto -mt-4 w-[clamp(7rem,34vw,10rem)]">
           <PongalPot heat={0.3 + pct * 0.7} overflow={pct >= 0.7} />
         </div>
         <Bi ta={v.ta} en={v.word} className="block font-display text-4xl font-bold text-maroon" />
         <p className="text-cs-deep/70">{v.en}</p>
-        <p className="mt-4 font-display text-6xl font-extrabold text-cs-deep">
+        <p className="mt-3 font-display text-[clamp(3rem,15vw,3.75rem)] font-extrabold leading-none text-cs-deep">
           {r.score}
           <span className="text-2xl text-cs-deep/50"> / {r.maxScore}</span>
         </p>
@@ -113,7 +113,7 @@ export function ResultView({ id }: { id: string }) {
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cs-deep/70">
             {final ? "🏁 Final rank" : "📈 Live rank"}
           </p>
-          <p className="font-display text-5xl font-extrabold text-cs-deep">
+          <p className="font-display text-[clamp(2.25rem,12vw,3rem)] font-extrabold text-cs-deep">
             {medal} #{r.rank}
             <span className="text-xl font-semibold text-cs-deep/60"> of {r.total}</span>
           </p>
@@ -126,15 +126,15 @@ export function ResultView({ id }: { id: string }) {
         </div>
         <div className="mt-4 flex flex-wrap justify-center gap-2 text-sm">
           <span className="chip bg-sugarcane text-white">⏱ {formatDuration(r.durationMs)}</span>
-          <span className="chip bg-turmeric text-cs-deep">🙋 {r.name}{r.team ? ` · ${r.team}` : ""}</span>
+          <span className="chip max-w-full bg-turmeric text-cs-deep"><span className="truncate">🙋 {r.name}{r.team ? ` · ${r.team}` : ""}</span></span>
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <Link href={`/leaderboard/${r.quizId}`} className="btn-violet">🏆 {final ? "Watch the winners ceremony" : "Live ranking"}</Link>
-          <Link href="/quiz" className="btn border border-cs-deep/20 text-cs-deep hover:bg-cs-deep/5">More quizzes</Link>
+          <Link href={`/leaderboard/${r.quizId}`} className="btn-violet min-h-12 w-full sm:w-auto">🏆 {final ? "Watch the winners ceremony" : "Live ranking"}</Link>
+          <Link href="/quiz" className="btn min-h-12 w-full border border-cs-deep/20 text-cs-deep hover:bg-cs-deep/5 sm:w-auto">More quizzes</Link>
         </div>
       </div>
 
-      <h2 className="mt-10 font-display text-3xl font-bold">
+      <h2 className="mt-8 font-display text-[clamp(1.6rem,7vw,1.875rem)] font-bold">
         <span className="text-gradient-sun">Answers</span> 📜
       </h2>
       {!r.revealAnswers ? (
@@ -146,9 +146,9 @@ export function ResultView({ id }: { id: string }) {
       ) : (
         <ol className="mt-4 space-y-4">
           {r.questions.map((q, qi) => (
-            <li key={q.id} className={`card border-l-8 ${q.correct ? "border-l-sugarcane" : "border-l-kumkum"}`}>
+            <li key={q.id} className={`card border-l-[6px] ${q.correct ? "border-l-sugarcane" : "border-l-kumkum"}`}>
               <div className="flex items-start justify-between gap-3">
-                <p className="font-semibold">
+                <p className="min-w-0 break-words font-semibold">
                   <span className="text-turmeric">Q{qi + 1}.</span> {q.text}
                 </p>
                 <span className={`chip shrink-0 ${q.correct ? "bg-sugarcane text-white" : "bg-kumkum text-white"}`}>
@@ -171,7 +171,7 @@ export function ResultView({ id }: { id: string }) {
                       }`}
                     >
                       <span className="font-bold text-turmeric-soft">{OPTION_STYLES[i % OPTION_STYLES.length].latin}</span>
-                      <span className="flex-1">{o}</span>
+                      <span className="min-w-0 flex-1 break-words">{o}</span>
                       {isCorrect && <span>✅</span>}
                       {isMine && !isCorrect && <span>❌</span>}
                       {isMine && <span className="text-xs text-rice/60">you</span>}
