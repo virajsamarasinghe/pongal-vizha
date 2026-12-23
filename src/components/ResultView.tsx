@@ -1,5 +1,6 @@
 "use client";
 
+import { Bi } from "./Bilingual";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Shell } from "./Shell";
@@ -35,10 +36,10 @@ type Result = QuizWindow & {
 };
 
 function verdict(pct: number) {
-  if (pct >= 0.9) return { ta: "அருமை!", en: "Sweet as sakkarai pongal! You're a Pongal legend." };
-  if (pct >= 0.7) return { ta: "சூப்பர்!", en: "A bountiful harvest — brilliant work!" };
-  if (pct >= 0.4) return { ta: "நல்லது!", en: "Good crop! The pot is warming up." };
-  return { ta: "முயற்சி!", en: "Every harvest starts with a seed. Great effort!" };
+  if (pct >= 0.9) return { ta: "அருமை!", word: "Brilliant!", en: "Sweet as sakkarai pongal! You're a Pongal legend." };
+  if (pct >= 0.7) return { ta: "சூப்பர்!", word: "Super!", en: "A bountiful harvest — brilliant work!" };
+  if (pct >= 0.4) return { ta: "நல்லது!", word: "Well done!", en: "Good crop! The pot is warming up." };
+  return { ta: "முயற்சி!", word: "Nice try!", en: "Every harvest starts with a seed. Great effort!" };
 }
 
 export function ResultView({ id }: { id: string }) {
@@ -101,7 +102,7 @@ export function ResultView({ id }: { id: string }) {
         <div className="mx-auto -mt-6 w-40">
           <PongalPot heat={0.3 + pct * 0.7} overflow={pct >= 0.7} />
         </div>
-        <p className="font-display text-4xl font-bold text-maroon">{v.ta}</p>
+        <Bi ta={v.ta} en={v.word} className="block font-display text-4xl font-bold text-maroon" />
         <p className="text-cs-deep/70">{v.en}</p>
         <p className="mt-4 font-display text-6xl font-extrabold text-cs-deep">
           {r.score}

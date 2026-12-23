@@ -346,6 +346,67 @@ svg .origin-top {
 @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75%, 100% { content: "..."; } }
 .dots::after { content: ""; animation: dots 1.2s steps(1) infinite; }
 
+/* Tamil <-> English swap */
+@keyframes lang-swap {
+  from { opacity: 0; transform: translateY(0.35em); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.lang-swap { animation: lang-swap 0.55s ease both; }
+
+/* ---- Player page ---- */
+.glass {
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.04));
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(22px) scale(0.98);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.reveal-in { opacity: 1; transform: none; }
+@keyframes text-shine { to { background-position: 200% center; } }
+.text-shine {
+  background: linear-gradient(100deg, #f6b40e 0%, #ffd34d 30%, #fff7d6 45%, #ffd34d 55%, #ff8a00 75%, #e7004c 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shine 4s linear infinite;
+}
+@keyframes fact-in {
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.fact-in { animation: fact-in 0.6s ease both; }
+@keyframes tap-hint {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-6px) rotate(4deg); }
+}
+.tap-hint { animation: tap-hint 1.6s ease-in-out infinite; }
+@property --ticket-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes ticket-spin { to { --ticket-angle: 360deg; } }
+.ticket-hot {
+  background: conic-gradient(from var(--ticket-angle), #f6b40e, #e7004c, #6941c6, #4caf50, #f6b40e);
+  animation: ticket-spin 4s linear infinite;
+  box-shadow: 0 0 26px rgb(246 180 14 / 0.35);
+}
+@keyframes ticket-shine { from { left: -40%; } to { left: 130%; } }
+.ticket-shine { animation: ticket-shine 3.2s ease-in-out infinite; }
+.cane-line {
+  /* purple sugarcane stalk with joints */
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 34px, #2e0a2c 34px 38px),
+    linear-gradient(90deg, #3d0f3a, #b54a96 45%, #6e1f5e);
+}
+@keyframes play-bar {
+  0%, 100% { box-shadow: 0 10px 40px rgb(246 120 14 / 0.5); transform: translateY(0); }
+  50% { box-shadow: 0 10px 55px rgb(231 0 76 / 0.6); transform: translateY(-2px); }
+}
+.play-bar { animation: play-bar 2s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
